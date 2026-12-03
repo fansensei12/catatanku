@@ -1,0 +1,19 @@
+PILIHAN A - Android Studio (komputer)
+1. Ekstrak zip, lalu buka folder catatan-stylus-android di Android Studio.
+2. Tunggu sinkronisasi selesai. Jika diminta versi Gradle, pakai 8.7 dengan JDK 17.
+3. Menu Build > Build APK(s).
+4. APK ada di app/build/outputs/apk/debug/app-debug.apk
+
+PILIHAN B - GitHub (tanpa Android Studio)
+1. Buat repositori PRIVATE di github.com.
+2. Unggah seluruh ISI folder catatan-stylus-android.
+   Folder .github sering tersembunyi. Jika tidak ikut terunggah:
+   Add file > Create new file, beri nama .github/workflows/apk.yml, tempel isinya.
+3. Buka tab Actions > Buat APK > Run workflow.
+4. Setelah centang hijau, buka hasilnya, unduh CatatanStylus-apk, ekstrak, pasang app-debug.apk.
+
+PENTING
+- Simpan app/catatan.keystore. APK baru harus ditandatangani dengan kunci yang sama
+  agar bisa menimpa yang lama tanpa menghapus catatan.
+- Perlu Android 10 atau lebih baru.
+- Isi aplikasi ada di app/src/main/assets/index.html
