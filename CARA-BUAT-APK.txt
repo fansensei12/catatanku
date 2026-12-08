@@ -23,3 +23,15 @@ MEMPERBARUI APK
 - Ganti isi app/src/main/assets/index.html dengan versi terbaru.
 - Naikkan versionCode (dan versionName) di app/build.gradle setiap update.
 - Build ulang seperti di atas, lalu pasang APK baru DI ATAS yang lama (jangan uninstall).
+
+VERSI 2.0
+- Halaman bersambung seperti buku dalam satu file (tombol + Halaman di menu).
+- Tulisan digambar ulang dari vektor, jadi tetap tajam saat di-zoom sampai 800%.
+- Kertas tidak bisa diperkecil di bawah 100%, hanya bisa diperbesar.
+- Simpan PDF = semua halaman (2480x3508 px per halaman); JPG = halaman yang sedang tampil.
+- Catatan lama (satu halaman) otomatis terbaca sebagai file dengan 1 halaman.
+
+VERSI 2.1
+- Ketebalan pena bebas lewat slider (1 sampai 30) dengan pratinjau garis.
+- 14 warna siap pakai, pencampur warna sendiri (corak, kepekatan, terang) dan kode hex.
+- Warna yang pernah dipakai menulis tersimpan di daftar warna. Pilihan warna dan tebal diingat.

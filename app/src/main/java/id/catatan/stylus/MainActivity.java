@@ -63,25 +63,63 @@ public class MainActivity extends Activity {
         web.onResume();
     }
 
-    // Menyimpan JPG/PDF ke folder Download/CatatanStylus
+    // Menyimpan JPG/PDF ke folder Download/CatatanStylus.
+    // File besar (PDF banyak halaman) dikirim bertahap dari JavaScript: beginSave -> writeChunk... -> endSave
     private class Saver {
+        private Uri uri;
+        private OutputStream out;
+
+        private void abort() {
+            try { if (out != null) out.close(); } catch (Exception e) { }
+            out = null;
+            if (uri != null) {
+                try { getContentResolver().delete(uri, null, null); } catch (Exception e) { }
+                uri = null;
+            }
+        }
+
         @JavascriptInterface
-        public boolean save(String name, String base64, String mime) {
-            ContentResolver cr = getContentResolver();
-            ContentValues v = new ContentValues();
-            v.put(MediaStore.Downloads.DISPLAY_NAME, name);
-            v.put(MediaStore.Downloads.MIME_TYPE, mime);
-            v.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CatatanStylus");
-            Uri uri = null;
+        public synchronized boolean beginSave(String name, String mime) {
+            abort();
             try {
+                ContentResolver cr = getContentResolver();
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.Downloads.DISPLAY_NAME, name);
+                v.put(MediaStore.Downloads.MIME_TYPE, mime);
+                v.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CatatanStylus");
                 uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
                 if (uri == null) return false;
-                try (OutputStream out = cr.openOutputStream(uri)) {
-                    out.write(Base64.decode(base64, Base64.DEFAULT));
-                }
+                out = cr.openOutputStream(uri);
+                if (out == null) { abort(); return false; }
                 return true;
             } catch (Exception e) {
-                if (uri != null) cr.delete(uri, null, null);
+                abort();
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public synchronized boolean writeChunk(String base64) {
+            if (out == null) return false;
+            try {
+                out.write(Base64.decode(base64, Base64.DEFAULT));
+                return true;
+            } catch (Exception e) {
+                abort();
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public synchronized boolean endSave() {
+            if (out == null) return false;
+            try {
+                out.close();
+                out = null;
+                uri = null;
+                return true;
+            } catch (Exception e) {
+                abort();
                 return false;
             }
         }
