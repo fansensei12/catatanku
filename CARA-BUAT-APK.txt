@@ -57,3 +57,8 @@ VERSI 2.6
 - Mode jari di menu: Mati, Geser & zoom, Menulis (satu jari menulis, dua jari geser/zoom).
 - Pesan 'Hanya stylus yang bisa menulis' dan 'Layar terkunci' dihapus. Saklar Pemberitahuan singkat Hidup/Mati.
 - Menggantikan tombol gembok.
+
+VERSI 2.7
+- Tombol Hapus di samping tombol Jari (pojok kanan atas): ketuk untuk mode hapus, ketuk lagi untuk batal (kembali ke pena terakhir).
+- Simpan JPG/PDF kini memakai jendela konfirmasi dengan pilihan kualitas: Biasa (1x) atau Full HD (2x, 300 dpi). Pilihan terakhir diingat.
+- Hasil penyimpanan (berhasil/gagal) ditampilkan di jendela itu.

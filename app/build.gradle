@@ -7,8 +7,8 @@ android {
         applicationId 'id.catatan.stylus'
         minSdk 29
         targetSdk 34
-        versionCode 9
-        versionName '2.6'
+        versionCode 10
+        versionName '2.7'
     }
     // Kunci tetap, supaya APK baru bisa menimpa yang lama tanpa menghapus catatan
     signingConfigs {
