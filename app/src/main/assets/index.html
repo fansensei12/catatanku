@@ -71,8 +71,28 @@ body:not(.nobar) #bar{transform:none;visibility:visible;transition:transform .22
 @media (max-width:640px){.tb .lb{display:none}.tb button{padding:8px 11px}}
 
 /* ---- elemen mengambang ---- */
-#showbar{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:6;border-radius:22px;padding:8px 14px 8px 11px;box-shadow:0 3px 12px rgba(0,0,0,.32);opacity:.92}
-body.nobar #showbar{display:inline-flex}
+#fab{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:6;display:none;gap:8px}
+body.nobar #fab{display:flex}
+#fab button{border-radius:22px;box-shadow:0 3px 12px rgba(0,0,0,.32);opacity:.92}
+#showbar{padding:8px 14px 8px 11px}
+#lockbtn{width:44px;padding:0}
+#lockbtn.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);opacity:1}
+.chead{width:100%;min-height:34px;padding:0;border:0;background:transparent;border-radius:8px;justify-content:flex-start;gap:8px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.chead:active{transform:none}
+.chead .ct{flex:none}
+.chead .sm{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);opacity:.85;display:none}
+.chead .chev{flex:none;transition:transform .2s}
+.chead .chev svg{width:18px;height:18px}
+.chead .sm+.chev{margin-left:0}
+.chead>.chev:last-child{margin-left:auto}
+.card.closed .chead .sm{display:inline-flex;align-items:center;gap:6px}
+.card.closed .chead .sm+.chev{margin-left:6px}
+.card.closed .chead>.ct+.chev{margin-left:auto}
+.card.closed .chev{transform:rotate(-90deg)}
+.cbody{margin-top:10px}
+.card.closed .cbody{display:none}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--line)}
+.tb button.on{font-weight:600}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bar);padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:9}
 #toast.show{opacity:1}
 #hint{position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#b3261e;color:#fff;padding:8px 14px;border-radius:18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
@@ -112,12 +132,15 @@ body.nobar #showbar{display:inline-flex}
     <span class="sp"></span>
     <button id="files" aria-label="Daftar file"><span class="ic" data-ic="folder"></span><span class="lb">File</span></button>
     <button id="new" aria-label="File baru"><span class="ic" data-ic="plus"></span><span class="lb">Baru</span></button>
+    <button id="lockmenu" aria-label="Kunci layar" aria-pressed="false"><span class="ic" data-ic="unlock"></span><span class="lb">Kunci</span></button>
     <button id="about" aria-label="About me"><span class="ic" data-ic="info"></span><span class="lb">About me</span></button>
     <button id="hidebar" class="primary" aria-label="Tutup menu"><span class="ic" data-ic="close"></span><span class="lb">Tutup</span></button>
   </div>
   <div class="cards">
 
-    <section class="card"><h3>Alat tulis</h3>
+    <section class="card" data-card="tools">
+      <button class="chead" aria-expanded="true"><span class="ct">Alat tulis</span><span class="sm" id="sum-tools"></span><span class="ic chev" data-ic="chev"></span></button>
+      <div class="cbody">
       <div class="tools">
         <button class="tile on" data-tool="ball"><span class="ic" data-ic="ball"></span>Pulpen</button>
         <button class="tile" data-tool="pencil"><span class="ic" data-ic="pencil"></span>Pensil</button>
@@ -132,9 +155,12 @@ body.nobar #showbar{display:inline-flex}
         <button class="tile" id="undo"><span class="ic" data-ic="undo"></span>Urungkan</button>
         <button class="tile" id="redo"><span class="ic" data-ic="redo"></span>Ulangi</button>
       </div>
+      </div>
     </section>
 
-    <section class="card"><h3>Warna &amp; ketebalan</h3>
+    <section class="card" data-card="color">
+      <button class="chead" aria-expanded="true"><span class="ct">Warna &amp; ketebalan</span><span class="sm" id="sum-color"></span><span class="ic chev" data-ic="chev"></span></button>
+      <div class="cbody">
       <div class="grp" id="cols"></div>
       <div id="mixer">
         <label><span>Corak</span><input type="range" id="mh" class="cs" min="0" max="360" value="0"></label>
@@ -147,9 +173,12 @@ body.nobar #showbar{display:inline-flex}
         <input type="range" id="sz" min="1" max="30" step="0.5" value="3" aria-label="Ketebalan">
         <b id="szv">3</b><div id="szp"><i></i></div>
       </div>
+      </div>
     </section>
 
-    <section class="card"><h3>Kertas</h3>
+    <section class="card" data-card="paper">
+      <button class="chead" aria-expanded="true"><span class="ct">Kertas</span><span class="sm" id="sum-paper"></span><span class="ic chev" data-ic="chev"></span></button>
+      <div class="cbody">
       <div class="papers" id="papers"></div>
       <div class="sub">Ukuran</div>
       <div class="seg">
@@ -161,9 +190,12 @@ body.nobar #showbar{display:inline-flex}
         <button data-ori="p" class="on">Tegak</button>
         <button data-ori="l">Datar</button>
       </div>
+      </div>
     </section>
 
-    <section class="card"><h3>Halaman &amp; zoom</h3>
+    <section class="card" data-card="pages">
+      <button class="chead" aria-expanded="true"><span class="ct">Halaman &amp; zoom</span><span class="sm" id="sum-pages"></span><span class="ic chev" data-ic="chev"></span></button>
+      <div class="cbody">
       <div class="kv"><span>Halaman sekarang</span><b id="pginfo">1 / 1</b></div>
       <div class="btns">
         <button id="addpg" class="primary">+ Halaman</button>
@@ -176,12 +208,16 @@ body.nobar #showbar{display:inline-flex}
         <button id="zreset" title="Kembali ke 100%">100%</button>
         <button id="zin" aria-label="Perbesar">+</button>
       </div>
+      </div>
     </section>
 
-    <section class="card"><h3>Simpan</h3>
+    <section class="card" data-card="save">
+      <button class="chead" aria-expanded="true"><span class="ct">Simpan</span><span class="ic chev" data-ic="chev"></span></button>
+      <div class="cbody">
       <div class="btns col">
         <button id="jpg" class="primary"><span class="ic" data-ic="image"></span>Simpan JPG &middot; halaman ini</button>
         <button id="pdf" class="primary"><span class="ic" data-ic="pdf"></span>Simpan PDF &middot; semua halaman</button>
+      </div>
       </div>
     </section>
 
@@ -192,9 +228,9 @@ body.nobar #showbar{display:inline-flex}
 <div id="toast"></div>
 <div id="zind"></div>
 <div id="nav"><button id="pprev" aria-label="Halaman sebelumnya">&lsaquo;</button><span id="pgl">1 / 1</span><button id="pnext" aria-label="Halaman berikutnya">&rsaquo;</button></div>
-<button id="showbar" aria-label="Buka menu"><span class="ic" data-ic="menu"></span>Menu</button>
+<div id="fab"><button id="lockbtn" aria-label="Kunci layar" aria-pressed="false"><span class="ic" data-ic="unlock"></span></button><button id="showbar" aria-label="Buka menu"><span class="ic" data-ic="menu"></span>Menu</button></div>
 <div id="aboutp" hidden><div id="abox">
-  <div id="abody"><span class="logo ic" data-ic="pen"></span><h2>About me</h2><p class="by">Karya NOOR IRFAN</p><small>Catatan Stylus &middot; versi 2.3</small></div>
+  <div id="abody"><span class="logo ic" data-ic="pen"></span><h2>About me</h2><p class="by">Karya NOOR IRFAN</p><small>Catatan Stylus &middot; versi 2.5</small></div>
   <div class="foot"><button id="aclose" class="primary">Tutup</button></div>
 </div></div>
 <div id="panel" hidden><div id="box">
@@ -221,13 +257,18 @@ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6
 close:'<path d="M6 6l12 12M18 6L6 18"/>',
 menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
 image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
-pdf:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14h5M10 17h5"/>'};
-document.querySelectorAll('[data-ic]').forEach(function(e){e.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[e.dataset.ic]||'')+'</svg>')});
+pdf:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14h5M10 17h5"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor"/>',
+unlock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.6-1.7"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor"/>',
+chev:'<path d="M6 9l6 6 6-6"/>'};
+function svgOf(n){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>'}
+document.querySelectorAll('[data-ic]').forEach(function(e){e.insertAdjacentHTML('afterbegin',svgOf(e.dataset.ic))});
 var wrap=$('wrap'),cv=$('cv'),ctx=cv.getContext('2d');
 function mk(){var c=document.createElement('canvas');return[c,c.getContext('2d')]}
 var SLm=mk(),SL=SLm[0],slc=SLm[1];   /* lapisan coretan tajam untuk tampilan saat ini */
 var SCm=mk(),SC=SCm[0],scc=SCm[1];   /* kanvas sementara pratinjau penghapus */
 var TCm=mk(),TC=TCm[0],tcx=TCm[1];   /* kanvas sementara untuk pena transparan */
+var LVm=mk(),LV=LVm[0],lvc=LVm[1];   /* lapisan tinta transparan yang sedang ditulis (digambar bertahap) */
 
 var PW=1240,PH=1754,GAP=40,PAD=16,ZMAX=8;
 var PSZ={a4:[1240,1754,595,842],f4:[1270,1949,609,935]},ori='p',psize='a4',MM=150/25.4;   /* 150 dpi: 1 mm = 5,9 satuan; F4 = 215x330 mm */
@@ -236,14 +277,14 @@ var paper='plain',tool='ball',lastPen='ball',color='#111111',size=3;
 var pages=[],hist=[],redo=[],gest=null,cur=null,penId=null,erMode=false,lastPenT=0;
 var zoom=1,sx=0,sy=0,vw=0,vh=0,vx=0,vy=0,dpr=1,CR=1,gen=0,SLsig='',job=null,jobT=0,slTimer=0,raf=0,useTick=0;
 var touches=new Map(),pinch=null,pan=null,multi=false,samples=[],flinging=false,flingRaf=0;
-var curPage=0,navT=0,lastLbl='';
+var curPage=0,navT=0,lastLbl='',locked=false,cardState={paper:true};
 var PRESETS=['#111111','#555555','#9e9e9e','#6d4c41','#c62828','#e91e63','#ef6c00','#f5d90a','#8bc34a','#2e7d32','#00acc1','#1f4fd8','#283593','#7b1fa2'],recents=[],PREFKEY='catatan-stylus-pen',szr=null;
 var PENS={ball:{w:1,pr:.35,a:1},pencil:{w:1.1,pr:.8,a:.6},marker:{w:3,pr:0,a:1},hi:{w:6,pr:0,a:.35},cal:{w:2.2,pr:0,a:1}};
 function isEr(){return tool==='estroke'||tool==='epix'}
 function newPage(){return{strokes:[],cache:null,cok:false,cr:0,used:0}}
 
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},2600)}
-function hint(){var e=$('hint');e.classList.add('show');clearTimeout(hint.t);hint.t=setTimeout(function(){e.classList.remove('show')},1500)}
+function hint(t){var e=$('hint');e.textContent=t||'Hanya stylus yang bisa menulis';e.classList.add('show');clearTimeout(hint.t);hint.t=setTimeout(function(){e.classList.remove('show')},1500)}
 
 /* ===== Tampilan: zoom & geser (ukuran dasar = lebar layar, tidak bisa lebih kecil) ===== */
 function baseW(){return Math.max(200,Math.min(vw-2*PAD,1000))}
@@ -275,7 +316,7 @@ function viewChanged(quiet){
   render();scheduleSL();updZoom();
   if(!quiet)navShow();
 }
-function updZoom(){$('zreset').textContent=Math.round(zoom*100)+'%';$('zout').disabled=zoom<=1.001;updSize()}
+function updZoom(){$('zreset').textContent=Math.round(zoom*100)+'%';$('zout').disabled=zoom<=1.001;updSize();updSummaries()}
 function zshow(){var e=$('zind');e.textContent=Math.round(zoom*100)+'%';e.classList.add('show');clearTimeout(zshow.t);zshow.t=setTimeout(function(){e.classList.remove('show')},900)}
 function setView(z,ux,uy,cx,cy){
   zoom=Math.max(1,Math.min(ZMAX,z));var s=scl();
@@ -311,6 +352,19 @@ function drawStroke(c,s){
   }
   var l=p[p.length-1],q=p[p.length-2];c.lineWidth=wd(s,l[2]);c.beginPath();c.moveTo((q[0]+l[0])/2,(q[1]+l[1])/2);c.lineTo(l[0],l[1]);c.stroke();
 }
+function drawStrokeFrom(c,s,from){
+  var p=s.pts;if(!p.length)return;
+  c.strokeStyle=s.c;c.fillStyle=s.c;c.lineCap='round';c.lineJoin='round';
+  if(p.length===1){c.beginPath();c.arc(p[0][0],p[0][1],wd(s,p[0][2])/2,0,7);c.fill();return}
+  for(var i=Math.max(1,from);i<p.length;i++){
+    var a=p[i-1],b=p[i];
+    c.lineWidth=wd(s,(a[2]+b[2])/2);c.beginPath();
+    if(i>1){var m0=[(p[i-2][0]+a[0])/2,(p[i-2][1]+a[1])/2],m1=[(a[0]+b[0])/2,(a[1]+b[1])/2];c.moveTo(m0[0],m0[1]);c.quadraticCurveTo(a[0],a[1],m1[0],m1[1])}
+    else{c.moveTo(a[0],a[1]);c.lineTo((a[0]+b[0])/2,(a[1]+b[1])/2)}
+    c.stroke();
+  }
+  var l=p[p.length-1],q=p[p.length-2];c.lineWidth=wd(s,l[2]);c.beginPath();c.moveTo((q[0]+l[0])/2,(q[1]+l[1])/2);c.lineTo(l[0],l[1]);c.stroke();
+}
 function bb(s){
   if(s.bb)return s.bb;
   var p=s.pts,a=1e9,b=1e9,c=-1e9,d=-1e9;
@@ -323,7 +377,7 @@ function paintStroke(c,s,k,x,y,W,H){
   if(s.a<1){
     var b=bb(s),x0=Math.max(0,Math.floor(b[0]*k+x)),y0=Math.max(0,Math.floor(b[1]*k+y)),x1=Math.min(W,Math.ceil(b[2]*k+x)),y1=Math.min(H,Math.ceil(b[3]*k+y)),w=x1-x0,h=y1-y0;
     if(w<=0||h<=0)return;
-    if(TC.width<w)TC.width=w;if(TC.height<h)TC.height=h;
+    if(TC.width<w)TC.width=Math.ceil(w/512)*512;if(TC.height<h)TC.height=Math.ceil(h/512)*512;
     tcx.setTransform(1,0,0,1,0,0);tcx.clearRect(0,0,w,h);
     tcx.setTransform(k,0,0,k,x-x0,y-y0);drawStroke(tcx,s);
     c.setTransform(1,0,0,1,0,0);c.globalAlpha=s.a;c.drawImage(TC,0,0,w,h,x0,y0,w,h);c.globalAlpha=1;
@@ -478,6 +532,19 @@ function invalidate(pi){
   gen++;SLsig='';job=null;clearTimeout(jobT);render();scheduleSL();
 }
 
+/* pena transparan (pensil/stabilo): segmen baru digambar solid ke LV, lalu LV ditempel dengan transparansi.
+   Tidak ada kotak pembatas yang di-cache dan tidak ada gambar ulang seluruh coretan tiap frame. */
+function liveAlpha(c,k,x,y,W,H){
+  if(LV.width!==W||LV.height!==H){LV.width=W;LV.height=H;cur.lsig=''}
+  var sig=curSig();
+  if(cur.lsig!==sig){lvc.setTransform(1,0,0,1,0,0);lvc.clearRect(0,0,W,H);cur.drawn=0;cur.lsig=sig}
+  if(cur.pts.length!==cur.drawn||cur.drawn===0){
+    lvc.save();lvc.setTransform(1,0,0,1,0,0);lvc.beginPath();lvc.rect(x,y,PW*k,PH*k);lvc.clip();
+    lvc.setTransform(k,0,0,k,x,y);drawStrokeFrom(lvc,cur,cur.drawn||1);lvc.restore();
+    cur.drawn=cur.pts.length;
+  }
+  c.setTransform(1,0,0,1,0,0);c.globalAlpha=cur.a;c.drawImage(LV,0,0);c.globalAlpha=1;
+}
 function clipPage(c,x,y,k){c.save();c.setTransform(1,0,0,1,0,0);c.beginPath();c.rect(x,y,PW*k,PH*k);c.clip()}
 function render(){if(!raf)raf=requestAnimationFrame(frame)}
 function frame(){
@@ -496,7 +563,11 @@ function frame(){
     c.setTransform(1,0,0,1,0,0);c.drawImage(SC,0,0);
   }else{
     if(useSL){c.setTransform(1,0,0,1,0,0);c.drawImage(SL,0,0)}else drawCaches(c,r,k,x,u);
-    if(cur){var y=(oy()+cur.pi*u)*dpr;clipPage(c,x,y,k);paintStroke(c,cur,k,x,y,W,H);c.restore()}
+    if(cur){
+      var y=(oy()+cur.pi*u)*dpr;
+      if(cur.a<1)liveAlpha(c,k,x,y,W,H);
+      else{clipPage(c,x,y,k);paintStroke(c,cur,k,x,y,W,H);c.restore()}
+    }
   }
   c.setTransform(1,0,0,1,0,0);
   updNav();
@@ -505,7 +576,7 @@ function updNav(){
   var u=(PH+GAP)*scl(),i=Math.max(0,Math.min(pages.length-1,Math.floor((vh/2-oy())/u)));
   curPage=i;
   var l=(i+1)+' / '+pages.length;
-  if(l!==lastLbl){lastLbl=l;$('pgl').textContent=l;$('pginfo').textContent=l}
+  if(l!==lastLbl){lastLbl=l;$('pgl').textContent=l;$('pginfo').textContent=l;updSummaries()}
   $('pprev').disabled=i===0;$('pnext').disabled=i>=pages.length-1;$('delpg').disabled=pages.length<2;
 }
 function sync(){$('undo').disabled=!hist.length;$('redo').disabled=!redo.length}
@@ -554,6 +625,7 @@ wrap.addEventListener('pointerdown',function(e){
     e.preventDefault();
     if(e.pointerType==='touch'){
       if(penId!==null||Date.now()-lastPenT<350)return;   /* telapak tangan diabaikan */
+      if(locked){hint('Layar terkunci');return}
       stopFling();
       touches.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t0:Date.now(),moved:false});
       if(touches.size>=2)multi=true;
@@ -599,7 +671,7 @@ wrap.addEventListener('pointermove',function(e){
   if(cur)render();
 });
 function commit(st){
-  var pi=st.pi;delete st.pi;
+  var pi=st.pi;delete st.pi;delete st.bb;delete st.drawn;delete st.lsig;
   for(var i=0;i<st.pts.length;i++){var p=st.pts[i];p[0]=Math.round(p[0]*10)/10;p[1]=Math.round(p[1]*10)/10;p[2]=Math.round(p[2]*100)/100}
   var pg=pages[pi];if(!pg){cur=null;return}
   pg.strokes.push(st);pushHist({add:1,p:pi});
@@ -634,7 +706,7 @@ wrap.addEventListener('pointerup',end);wrap.addEventListener('pointercancel',end
 wrap.addEventListener('contextmenu',function(e){e.preventDefault()});
 wrap.addEventListener('touchstart',function(e){e.preventDefault()},{passive:false});
 wrap.addEventListener('wheel',function(e){
-  e.preventDefault();stopFling();
+  e.preventDefault();if(locked)return;stopFling();
   var m=e.deltaMode===1?16:e.deltaMode===2?vh:1;
   if(e.ctrlKey)zoomAt(zoom*Math.exp(-e.deltaY*m*.01),e.clientX,e.clientY);
   else{sx+=e.deltaX*m;sy+=e.deltaY*m;clampView();viewChanged()}
@@ -648,9 +720,9 @@ function group(sel,attr,fn){
 }
 function reflow(){pages.forEach(dropCache);gen++;SLsig='';job=null;clearTimeout(jobT);layout()}
 buildPapers();
-group('[data-paper]','paper',function(v){paper=v;gen++;SLsig='';render();changed()});
-group('[data-ori]','ori',function(v){ori=v;applyDims();reflow();changed()});
-group('[data-psize]','psize',function(v){psize=v;applyDims();reflow();changed();toast('Ukuran kertas: '+v.toUpperCase())});
+group('[data-paper]','paper',function(v){paper=v;gen++;SLsig='';render();changed();updSummaries()});
+group('[data-ori]','ori',function(v){ori=v;applyDims();reflow();changed();updSummaries()});
+group('[data-psize]','psize',function(v){psize=v;applyDims();reflow();changed();updSummaries();toast('Ukuran kertas: '+v.toUpperCase())});
 $('zin').onclick=function(){zoomCenter(zoom*1.25)};
 $('zout').onclick=function(){zoomCenter(zoom/1.25)};
 $('zreset').onclick=function(){zoomCenter(1)};
@@ -670,13 +742,15 @@ function hexToHsl(hx){
   return[Math.round(h),Math.round(s*100),Math.round(l*100)];
 }
 function selectTool(v){tool=v;if(!isEr())lastPen=v;document.querySelectorAll('[data-tool]').forEach(function(x){x.classList.toggle('on',x.dataset.tool===v)});updSize()}
-function savePrefs(){lsSet(PREFKEY,JSON.stringify({color:color,size:size,recents:recents}))}
+function savePrefs(){lsSet(PREFKEY,JSON.stringify({color:color,size:size,recents:recents,locked:locked,cards:cardState}))}
 function loadPrefs(){
   try{
     var o=JSON.parse(lsGet(PREFKEY));if(!o)return;
     if(validHex(o.color))color=o.color;
     if(o.size>=1&&o.size<=30)size=+o.size;
     if(Array.isArray(o.recents))recents=o.recents.filter(validHex).slice(0,8);
+    if(o.locked===true)locked=true;
+    if(o.cards&&typeof o.cards==='object'){var cs={};Object.keys(o.cards).forEach(function(k){cs[k]=o.cards[k]===true});cardState=cs}
   }catch(e){}
 }
 function markCols(){for(var i=0;i<cols.children.length;i++){var b=cols.children[i];if(b.dataset.c)b.classList.toggle('on',b.dataset.c.toLowerCase()===color.toLowerCase())}}
@@ -721,8 +795,36 @@ $('hex').addEventListener('change',function(){
   var v=$('hex').value.trim();if(v[0]!=='#')v='#'+v;
   if(validHex(v)){setColor(v);syncMixer()}else $('hex').value=color;
 });
+var TOOLNAME={ball:'Pulpen',pencil:'Pensil',marker:'Spidol',hi:'Stabilo',cal:'Kaligrafi',estroke:'Hapus per coretan',epix:'Hapus per titik'};
+function updSummaries(){
+  var set=function(id,h){var e=$(id);if(e)e.innerHTML=h},pn='';
+  PAPERS.forEach(function(p){if(p[0]===paper)pn=p[1]});
+  set('sum-tools',TOOLNAME[tool]||'');
+  set('sum-color','<i class="dot" style="background:'+color+'"></i>Tebal '+size);
+  set('sum-paper',pn+' &middot; '+psize.toUpperCase()+' &middot; '+(ori==='l'?'Datar':'Tegak'));
+  set('sum-pages',(lastLbl||'1 / 1')+' &middot; '+Math.round(zoom*100)+'%');
+}
+function initCards(){
+  document.querySelectorAll('.card[data-card]').forEach(function(cd){
+    var id=cd.dataset.card,hd=cd.querySelector('.chead');
+    function apply(){var c=!!cardState[id];cd.classList.toggle('closed',c);hd.setAttribute('aria-expanded',String(!c))}
+    apply();
+    hd.onclick=function(){cardState[id]=!cardState[id];apply();savePrefs()};
+  });
+}
+function setLock(v,quiet){
+  locked=!!v;
+  [$('lockbtn'),$('lockmenu')].forEach(function(b){b.classList.toggle('on',locked);b.setAttribute('aria-pressed',String(locked));b.querySelector('.ic').innerHTML=svgOf(locked?'lock':'unlock')});
+  $('lockmenu').querySelector('.lb').textContent=locked?'Terkunci':'Kunci';
+  if(locked){touches.clear();pinch=null;pan=null;multi=false;stopFling()}
+  savePrefs();
+  if(!quiet)toast(locked?'Layar dikunci: geser dan zoom dengan jari dimatikan':'Kunci layar dibuka');
+}
+$('lockbtn').onclick=function(){setLock(!locked)};
+$('lockmenu').onclick=function(){setLock(!locked)};
 function updSize(){
   if(!szr||!vw)return;
+  updSummaries();
   $('szv').textContent=size;
   var w=isEr()?size*5:size*PENS[tool].w*scl(),i=$('szp').firstChild;
   i.style.height=Math.max(1,Math.min(40,w))+'px';
@@ -911,11 +1013,14 @@ function load(d){
   pages=src.map(function(p){var g=newPage();g.strokes=p.strokes||[];return g});
   if(!pages.length)pages.push(newPage());
   hist=normHist(d,pages);
+  /* buang cache kotak pembatas lama (versi sebelumnya bisa menyimpan nilai yang salah untuk pensil/stabilo) */
+  pages.forEach(function(g){g.strokes.forEach(function(st){delete st.bb})});
+  hist.forEach(function(h){if(h.e)h.e.forEach(function(x){if(x[2])delete x[2].bb})});
   gest=null;redo=[];cur=null;penId=null;pan=null;pinch=null;touches.clear();multi=false;stopFling();dirty=false;
   zoom=1;sx=0;sy=0;gen++;SLsig='';job=null;clearTimeout(jobT);
   paper=d.paper||'plain';
   ori=d.ori==='l'?'l':'p';psize=PSZ[d.psize]?d.psize:'a4';applyDims();
-  mark('paper',paper);mark('ori',ori);mark('psize',psize);
+  mark('paper',paper);mark('ori',ori);mark('psize',psize);updSummaries();
   lsSet(LASTKEY,d.id);showName();layout();sync();
 }
 async function newDoc(){
@@ -982,7 +1087,7 @@ $('showbar').onclick=function(){setBar(false)};
 /* ===== Mulai: buka file terakhir ===== */
 async function start(){
   pages=[newPage()];layout();
-  loadPrefs();renderCols();syncMixer();szr.value=size;updSize();
+  loadPrefs();initCards();setLock(locked,true);renderCols();syncMixer();szr.value=size;updSize();
   wrap.style.pointerEvents='none';
   db=await openDB();
   try{
