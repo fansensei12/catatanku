@@ -35,3 +35,11 @@ VERSI 2.1
 - Ketebalan pena bebas lewat slider (1 sampai 30) dengan pratinjau garis.
 - 14 warna siap pakai, pencampur warna sendiri (corak, kepekatan, terang) dan kode hex.
 - Warna yang pernah dipakai menulis tersimpan di daftar warna. Pilihan warna dan tebal diingat.
+
+VERSI 2.2
+- Tombol About me di menu atas: Karya NOOR IRFAN.
+
+VERSI 2.3
+- Menu dirombak: kartu-kartu rapi dengan ikon (Alat tulis, Warna, Kertas, Halaman, Simpan).
+- Jenis kertas: Polos, Bergaris, Folio, Sidu, Binder ring, Binder 3 lubang, Kotak-kotak, Titik, Cornell.
+- Ukuran kertas A4 (210x297 mm) dan F4 (215x330 mm). Berlaku untuk semua halaman dalam satu file.

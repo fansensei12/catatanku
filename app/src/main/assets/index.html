@@ -6,118 +6,185 @@
 <title>Catatan Stylus</title>
 <style>
 :root{box-sizing:border-box;
---bg:#e9e7e1;--bar:#fbfaf7;--ink:#222;--mut:#6b6a66;--line:#d8d5cc;--acc:#1f5fbf;--accbg:#e3edfb}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1c1a;--bar:#2a2a27;--ink:#eee;--mut:#a5a39b;--line:#44433e;--acc:#8ab4f8;--accbg:#2c3b55}}
-:root[data-theme="dark"]{--bg:#1c1c1a;--bar:#2a2a27;--ink:#eee;--mut:#a5a39b;--line:#44433e;--acc:#8ab4f8;--accbg:#2c3b55}
+--bg:#e4e2db;--bar:#faf9f6;--card:#ffffff;--seg:#ecebe5;--ink:#1d1d1b;--mut:#6b6a66;--line:#e0ddd3;--acc:#1f5fbf;--onacc:#ffffff;--accbg:#e6eefb;--danger:#b3261e;--shadow:0 12px 32px rgba(0,0,0,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--bar:#242421;--card:#2d2d29;--seg:#1c1c1a;--ink:#f1f0ec;--mut:#a5a39b;--line:#3d3c37;--acc:#8ab4f8;--onacc:#10233f;--accbg:#2c3b55;--danger:#f2b8b5}}
+:root[data-theme="dark"]{--bg:#161614;--bar:#242421;--card:#2d2d29;--seg:#1c1c1a;--ink:#f1f0ec;--mut:#a5a39b;--line:#3d3c37;--acc:#8ab4f8;--onacc:#10233f;--accbg:#2c3b55;--danger:#f2b8b5}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:var(--bg);color:var(--ink);font:15px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #wrap{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);overflow:hidden;touch-action:none;background:var(--bg)}
 #cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
-#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:7;max-height:70vh;overflow:auto;box-shadow:0 4px 14px rgba(0,0,0,.3);background:var(--bar);border-bottom:1px solid var(--line);padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;user-select:none;-webkit-user-select:none;transform:translateY(-120%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
-body:not(.nobar) #bar{transform:none;visibility:visible;transition:transform .2s,visibility 0s}
-.grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.grp>span{font-size:12px;color:var(--mut);margin-right:2px}
-button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+
+/* ---- tombol dasar ---- */
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .12s,border-color .12s,transform .06s}
+button:active{transform:scale(.97)}
 button.on{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
-button:disabled{opacity:.4}
+button:disabled{opacity:.4;pointer-events:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}
+.danger{color:var(--danger)}
+.ic svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- menu ---- */
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:7;max-height:84vh;overflow:auto;overscroll-behavior:contain;background:var(--bar);border-bottom:1px solid var(--line);border-radius:0 0 22px 22px;box-shadow:var(--shadow);user-select:none;-webkit-user-select:none;transform:translateY(-120%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+body:not(.nobar) #bar{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s}
+.tb{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bar);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#1f5fbf,#5b9bff);color:#fff;display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:15px;line-height:1.15}
+#fname{display:block;font-size:12px;color:var(--mut);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp{flex:1}
+.cards{columns:290px;column-gap:12px;padding:12px 14px 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;margin:0 0 12px;break-inside:avoid;display:block}
+.card h3{margin:0 0 10px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.sub{margin:14px 0 8px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.card h3+.tools,.card h3+.papers{margin-top:0}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px}
+.tile{flex-direction:column;gap:4px;min-height:62px;padding:8px 2px;font-size:11.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{flex:1 1 110px}
+.btns.col button{flex:1 1 100%}
+.seg{display:flex;gap:2px;background:var(--seg);border-radius:12px;padding:3px}
+.seg button{flex:1;border:0;background:transparent;min-height:38px;border-radius:9px;padding:6px 8px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.25);color:var(--acc)}
+.seg small{color:var(--mut);font-size:11px;font-weight:400}
+.kv{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mut)}
+.kv b{color:var(--ink);font-size:16px}
+.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.pp{flex-direction:column;gap:6px;padding:8px 4px 7px;min-height:0;font-size:11.5px;line-height:1.15;text-align:center}
+.pp canvas{width:52px;height:73px;border:1px solid var(--line);border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.25);background:#fffefa}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .sw{width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line)}
-.sw.on{outline:3px solid var(--acc);outline-offset:1px}
-.sz{width:40px;padding:0;display:grid;place-items:center}
-.sz i{display:block;background:var(--ink);border-radius:50%}
-.primary{background:var(--acc);color:var(--bar);border-color:var(--acc);font-weight:600}
+.sw.on{outline:3px solid var(--acc);outline-offset:2px}
+.sizerow{display:flex;align-items:center;gap:10px}
+.sizerow input[type=range]{flex:1;min-width:0;accent-color:var(--acc)}
+#szv{min-width:34px;text-align:center}
+#szp{width:64px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fffefa;flex:none}
+#szp i{display:block;width:52px;height:3px;border-radius:99px;background:#111}
+#mixer{display:none;margin-top:12px;gap:10px 12px;align-items:center;flex-wrap:wrap}
+#mixer.open{display:flex}
+#mixer label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);flex:1 1 100%}
+#mixer label span{width:62px}
+.cs{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:18px;border-radius:9px;border:1px solid var(--line);margin:0}
+.cs::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #333;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.cs::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #333}
+#hex{width:100px;min-height:40px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:0 10px;box-sizing:border-box;text-transform:lowercase}
+@media (max-width:640px){.tb .lb{display:none}.tb button{padding:8px 11px}}
+
+/* ---- elemen mengambang ---- */
+#showbar{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:6;border-radius:22px;padding:8px 14px 8px 11px;box-shadow:0 3px 12px rgba(0,0,0,.32);opacity:.92}
+body.nobar #showbar{display:inline-flex}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bar);padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:9}
 #toast.show{opacity:1}
 #hint{position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#b3261e;color:#fff;padding:8px 14px;border-radius:18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
 #hint.show{opacity:1}
 #zind{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bar);padding:6px 12px;border-radius:16px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
 #zind.show{opacity:1}
-#zreset{min-width:62px}
-#showbar{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:6;background:var(--bar);box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9}
-body.nobar #showbar{display:block}
-#nav{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:2px;background:var(--bar);border:1px solid var(--line);border-radius:22px;padding:2px 4px;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s}
-#nav.show{opacity:.95;pointer-events:auto}
-#nav button{border:0;min-height:40px;min-width:40px;padding:0 8px;font-size:18px}
+#nav{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:2px;background:var(--bar);border:1px solid var(--line);border-radius:24px;padding:2px 4px;box-shadow:0 3px 12px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s}
+#nav.show{opacity:.96;pointer-events:auto}
+#nav button{border:0;background:transparent;min-height:40px;min-width:40px;padding:0 8px;font-size:18px}
 #pgl{font-size:13px;min-width:48px;text-align:center}
-#sizes input[type=range]{width:150px;accent-color:var(--acc)}
-#szv{min-width:30px;text-align:center}
-#szp{width:64px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fffefa}
-#szp i{display:block;width:52px;height:3px;border-radius:99px;background:#111}
-#mixer{display:none;flex-basis:100%;gap:8px 14px;align-items:center;flex-wrap:wrap}
-#mixer.open{display:flex}
-#mixer label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
-.cs{-webkit-appearance:none;appearance:none;width:150px;height:18px;border-radius:9px;border:1px solid var(--line);margin:0}
-.cs::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #333;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.cs::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #333}
-#hex{width:92px;min-height:40px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:0 8px;box-sizing:border-box;text-transform:lowercase}
-#fname{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-#panel{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
-#panel[hidden]{display:none}
-#box{background:var(--bar);border-radius:14px;width:100%;max-width:520px;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
-.head{display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
-.head b{flex:1}
-#list{overflow:auto;padding:8px 12px}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.row .open{flex:1 1 180px;text-align:left;min-width:0;overflow-wrap:anywhere}
+
+/* ---- dialog ---- */
+#panel,#aboutp{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#panel[hidden],#aboutp[hidden]{display:none}
+#box,#abox{background:var(--bar);border-radius:20px;box-shadow:var(--shadow);width:100%;max-width:520px;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+#abox{max-width:360px;text-align:center}
+#abody{padding:28px 20px 12px}
+#abody .logo{margin:0 auto 14px;width:52px;height:52px;border-radius:16px}
+#abody h2{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.09em;text-transform:uppercase}
+#abody p{margin:0}
+#abody .by{font-size:22px;font-weight:700;margin:8px 0}
+#abody small{color:var(--mut)}
+#abox .foot{padding:8px 16px 18px}
+.head{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.head b{flex:1;font-size:16px}
+#list{overflow:auto;padding:6px 14px 10px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .open{flex:1 1 180px;text-align:left;min-width:0;overflow-wrap:anywhere;justify-content:flex-start}
 .row small{display:block;color:var(--mut);font-weight:400}
-.row input{flex:1 1 180px;min-width:0;min-height:40px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--acc);border-radius:8px;padding:0 10px;box-sizing:border-box}
+.row input{flex:1 1 180px;min-width:0;min-height:40px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--acc);border-radius:10px;padding:0 10px;box-sizing:border-box}
 </style>
 </head>
 <body class="nobar">
 <div id="bar">
-  <div class="grp">
-    <button id="files">Daftar file</button>
-    <button id="new">+ File baru</button>
-    <span id="fname"></span>
-    <button id="hidebar">Sembunyikan menu</button>
+  <div class="tb">
+    <div class="brand"><span class="logo ic" data-ic="pen"></span><div><b>Catatan Stylus</b><span id="fname"></span></div></div>
+    <span class="sp"></span>
+    <button id="files" aria-label="Daftar file"><span class="ic" data-ic="folder"></span><span class="lb">File</span></button>
+    <button id="new" aria-label="File baru"><span class="ic" data-ic="plus"></span><span class="lb">Baru</span></button>
+    <button id="about" aria-label="About me"><span class="ic" data-ic="info"></span><span class="lb">About me</span></button>
+    <button id="hidebar" class="primary" aria-label="Tutup menu"><span class="ic" data-ic="close"></span><span class="lb">Tutup</span></button>
   </div>
-  <div class="grp"><span>Halaman <b id="pginfo">1 / 1</b></span>
-    <button id="addpg" class="primary">+ Halaman</button>
-    <button id="clrpg">Kosongkan halaman</button>
-    <button id="delpg">Hapus halaman</button>
-  </div>
-  <div class="grp"><span>Kertas</span>
-    <button data-paper="plain" class="on">Polos</button>
-    <button data-paper="lined">Bergaris</button>
-    <button data-paper="grid">Kotak-kotak</button>
-  </div>
-  <div class="grp"><span>Arah</span>
-    <button data-ori="p" class="on">Tegak</button>
-    <button data-ori="l">Datar</button>
-  </div>
-  <div class="grp"><span>Zoom</span>
-    <button id="zout" aria-label="Perkecil">&minus;</button>
-    <button id="zreset" title="Kembali ke 100%">100%</button>
-    <button id="zin" aria-label="Perbesar">+</button>
-  </div>
-  <div class="grp"><span>Pena</span>
-    <button data-tool="ball" class="on">Pulpen</button>
-    <button data-tool="pencil">Pensil</button>
-    <button data-tool="marker">Spidol</button>
-    <button data-tool="hi">Stabilo</button>
-    <button data-tool="cal">Kaligrafi</button>
-  </div>
-  <div class="grp"><span>Penghapus</span>
-    <button data-tool="estroke">Per coretan</button>
-    <button data-tool="epix">Per titik</button>
-  </div>
-  <div class="grp" id="cols"></div>
-  <div id="mixer">
-    <label>Corak <input type="range" id="mh" class="cs" min="0" max="360" value="0"></label>
-    <label>Kepekatan <input type="range" id="ms" class="cs" min="0" max="100" value="0"></label>
-    <label>Terang <input type="range" id="ml" class="cs" min="0" max="100" value="7"></label>
-    <input id="hex" value="#111111" maxlength="7" spellcheck="false" aria-label="Kode warna">
-  </div>
-  <div class="grp" id="sizes"><span>Tebal</span>
-    <input type="range" id="sz" min="1" max="30" step="0.5" value="3" aria-label="Ketebalan">
-    <b id="szv">3</b><div id="szp"><i></i></div>
-  </div>
-  <div class="grp">
-    <button id="undo">Urungkan</button>
-    <button id="redo">Ulangi</button>
-  </div>
-  <div class="grp">
-    <button id="jpg" class="primary">Simpan JPG (halaman ini)</button>
-    <button id="pdf" class="primary">Simpan PDF (semua)</button>
+  <div class="cards">
+
+    <section class="card"><h3>Alat tulis</h3>
+      <div class="tools">
+        <button class="tile on" data-tool="ball"><span class="ic" data-ic="ball"></span>Pulpen</button>
+        <button class="tile" data-tool="pencil"><span class="ic" data-ic="pencil"></span>Pensil</button>
+        <button class="tile" data-tool="marker"><span class="ic" data-ic="marker"></span>Spidol</button>
+        <button class="tile" data-tool="hi"><span class="ic" data-ic="hi"></span>Stabilo</button>
+        <button class="tile" data-tool="cal"><span class="ic" data-ic="cal"></span>Kaligrafi</button>
+      </div>
+      <div class="sub">Penghapus</div>
+      <div class="tools">
+        <button class="tile" data-tool="estroke"><span class="ic" data-ic="delstroke"></span>Per coretan</button>
+        <button class="tile" data-tool="epix"><span class="ic" data-ic="eraser"></span>Per titik</button>
+        <button class="tile" id="undo"><span class="ic" data-ic="undo"></span>Urungkan</button>
+        <button class="tile" id="redo"><span class="ic" data-ic="redo"></span>Ulangi</button>
+      </div>
+    </section>
+
+    <section class="card"><h3>Warna &amp; ketebalan</h3>
+      <div class="grp" id="cols"></div>
+      <div id="mixer">
+        <label><span>Corak</span><input type="range" id="mh" class="cs" min="0" max="360" value="0"></label>
+        <label><span>Kepekatan</span><input type="range" id="ms" class="cs" min="0" max="100" value="0"></label>
+        <label><span>Terang</span><input type="range" id="ml" class="cs" min="0" max="100" value="7"></label>
+        <label><span>Kode</span><input id="hex" value="#111111" maxlength="7" spellcheck="false" aria-label="Kode warna"></label>
+      </div>
+      <div class="sub">Ketebalan</div>
+      <div class="sizerow" id="sizes">
+        <input type="range" id="sz" min="1" max="30" step="0.5" value="3" aria-label="Ketebalan">
+        <b id="szv">3</b><div id="szp"><i></i></div>
+      </div>
+    </section>
+
+    <section class="card"><h3>Kertas</h3>
+      <div class="papers" id="papers"></div>
+      <div class="sub">Ukuran</div>
+      <div class="seg">
+        <button data-psize="a4" class="on">A4 <small>210 &times; 297 mm</small></button>
+        <button data-psize="f4">F4 <small>215 &times; 330 mm</small></button>
+      </div>
+      <div class="sub">Arah</div>
+      <div class="seg">
+        <button data-ori="p" class="on">Tegak</button>
+        <button data-ori="l">Datar</button>
+      </div>
+    </section>
+
+    <section class="card"><h3>Halaman &amp; zoom</h3>
+      <div class="kv"><span>Halaman sekarang</span><b id="pginfo">1 / 1</b></div>
+      <div class="btns">
+        <button id="addpg" class="primary">+ Halaman</button>
+        <button id="clrpg">Kosongkan</button>
+        <button id="delpg" class="danger">Hapus</button>
+      </div>
+      <div class="sub">Zoom</div>
+      <div class="seg">
+        <button id="zout" aria-label="Perkecil">&minus;</button>
+        <button id="zreset" title="Kembali ke 100%">100%</button>
+        <button id="zin" aria-label="Perbesar">+</button>
+      </div>
+    </section>
+
+    <section class="card"><h3>Simpan</h3>
+      <div class="btns col">
+        <button id="jpg" class="primary"><span class="ic" data-ic="image"></span>Simpan JPG &middot; halaman ini</button>
+        <button id="pdf" class="primary"><span class="ic" data-ic="pdf"></span>Simpan PDF &middot; semua halaman</button>
+      </div>
+    </section>
+
   </div>
 </div>
 <div id="wrap"><canvas id="cv"></canvas></div>
@@ -125,7 +192,11 @@ body.nobar #showbar{display:block}
 <div id="toast"></div>
 <div id="zind"></div>
 <div id="nav"><button id="pprev" aria-label="Halaman sebelumnya">&lsaquo;</button><span id="pgl">1 / 1</span><button id="pnext" aria-label="Halaman berikutnya">&rsaquo;</button></div>
-<button id="showbar">&#9776; Menu</button>
+<button id="showbar" aria-label="Buka menu"><span class="ic" data-ic="menu"></span>Menu</button>
+<div id="aboutp" hidden><div id="abox">
+  <div id="abody"><span class="logo ic" data-ic="pen"></span><h2>About me</h2><p class="by">Karya NOOR IRFAN</p><small>Catatan Stylus &middot; versi 2.3</small></div>
+  <div class="foot"><button id="aclose" class="primary">Tutup</button></div>
+</div></div>
 <div id="panel" hidden><div id="box">
   <div class="head"><b>Daftar file</b><button id="pnew" class="primary">+ File baru</button><button id="pclose">Tutup</button></div>
   <div id="list"></div>
@@ -133,6 +204,25 @@ body.nobar #showbar{display:block}
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
+var ICONS={
+pen:'<path d="M4 20l1.2-4.2L16.5 4.5a1.8 1.8 0 012.5 0l.5.5a1.8 1.8 0 010 2.5L8.2 18.8z"/><path d="M14.5 6.5l3 3"/>',
+ball:'<path d="M5 19l1-4L17.5 3.5l3 3L9 18z"/><path d="M15 6l3 3"/><circle cx="4.6" cy="19.4" r="1.1" fill="currentColor"/>',
+pencil:'<path d="M4 20l1.5-5L17 3.5 20.5 7 9 18.5z"/><path d="M15 5.5L18.5 9M5.5 15L9 18.5"/>',
+marker:'<path d="M6 17l9-9 3 3-9 9H6z"/><path d="M13 6l3-3 5 5-3 3"/><path d="M4 21h9" stroke-width="3"/>',
+hi:'<path d="M4 19h16" stroke-width="5" opacity=".35"/><path d="M8 15l4-10 4 10M9.4 11.5h5.2"/>',
+cal:'<path d="M12 3l5 9-5 9-5-9z"/><path d="M12 3v18"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+eraser:'<path d="M5 17l9-10 5 5-6 7H8z"/><path d="M8 21h12"/><path d="M9 11l5 5"/>',
+delstroke:'<circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/>',
+undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h9a6 6 0 010 12h-3"/>',
+redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9h-9a6 6 0 000 12h3"/>',
+folder:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/>',
+close:'<path d="M6 6l12 12M18 6L6 18"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
+pdf:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14h5M10 17h5"/>'};
+document.querySelectorAll('[data-ic]').forEach(function(e){e.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[e.dataset.ic]||'')+'</svg>')});
 var wrap=$('wrap'),cv=$('cv'),ctx=cv.getContext('2d');
 function mk(){var c=document.createElement('canvas');return[c,c.getContext('2d')]}
 var SLm=mk(),SL=SLm[0],slc=SLm[1];   /* lapisan coretan tajam untuk tampilan saat ini */
@@ -140,6 +230,8 @@ var SCm=mk(),SC=SCm[0],scc=SCm[1];   /* kanvas sementara pratinjau penghapus */
 var TCm=mk(),TC=TCm[0],tcx=TCm[1];   /* kanvas sementara untuk pena transparan */
 
 var PW=1240,PH=1754,GAP=40,PAD=16,ZMAX=8;
+var PSZ={a4:[1240,1754,595,842],f4:[1270,1949,609,935]},ori='p',psize='a4',MM=150/25.4;   /* 150 dpi: 1 mm = 5,9 satuan; F4 = 215x330 mm */
+function applyDims(){var d=PSZ[psize]||PSZ.a4;if(ori==='l'){PW=d[1];PH=d[0]}else{PW=d[0];PH=d[1]}}
 var paper='plain',tool='ball',lastPen='ball',color='#111111',size=3;
 var pages=[],hist=[],redo=[],gest=null,cur=null,penId=null,erMode=false,lastPenT=0;
 var zoom=1,sx=0,sy=0,vw=0,vh=0,vx=0,vy=0,dpr=1,CR=1,gen=0,SLsig='',job=null,jobT=0,slTimer=0,raf=0,useTick=0;
@@ -241,21 +333,76 @@ function paperOn(c,k,x,y){
   c.setTransform(k,0,0,k,x,y);
   c.fillStyle='rgba(0,0,0,.07)';
   for(var j=3;j>=1;j--){var e=j*1.6*dpr/k;c.fillRect(-e,-e*.5,PW+2*e,PH+2.5*e)}
-  paperFlat(c);
+  var pad=60;
+  paperFlat(c,paper,PW,PH,[(-x)/k-pad,(-y)/k-pad,(cv.width-x)/k+pad,(cv.height-y)/k+pad],0);
 }
-function paperFlat(c){
-  c.fillStyle='#fffefa';c.fillRect(0,0,PW,PH);
-  if(paper==='lined'){
-    c.strokeStyle='#9db8dd';c.lineWidth=1.5;c.beginPath();
-    for(var y=140;y<PH-40;y+=50){c.moveTo(0,y);c.lineTo(PW,y)}
-    c.stroke();
-    c.strokeStyle='#e08b8b';c.lineWidth=2;c.beginPath();c.moveTo(150,0);c.lineTo(150,PH);c.stroke();
-  }else if(paper==='grid'){
-    c.strokeStyle='#a9c4e4';c.lineWidth=1;c.beginPath();
-    for(var x=0;x<=PW;x+=30){c.moveTo(x,0);c.lineTo(x,PH)}
-    for(var y=0;y<=PH;y+=30){c.moveTo(0,y);c.lineTo(PW,y)}
+/* Pola kertas. vis = area terlihat (satuan halaman) agar yang digambar hanya yang tampak; ml = tebal garis minimum (untuk thumbnail) */
+function paperFlat(c,type,W,H,vis,ml){
+  c.fillStyle='#fffefa';c.fillRect(0,0,W,H);
+  if(!type||type==='plain')return;
+  var vx0=vis?vis[0]:-1e9,vy0=vis?vis[1]:-1e9,vx1=vis?vis[2]:1e9,vy1=vis?vis[3]:1e9,sf=ml>0?2:1,kk=c.getTransform?c.getTransform().a:1;
+  ml=ml||0;c.lineCap='butt';
+  function hlines(y0,step,y1,col,lw,x0,x1){
+    x0=x0==null?0:x0;x1=x1==null?W:x1;
+    var a=Math.max(y0,vy0),b=Math.min(y1,vy1);if(b<a)return;
+    var i=Math.max(0,Math.ceil((a-y0)/step)),yy;
+    c.strokeStyle=col;c.lineWidth=Math.max(lw,ml);c.beginPath();
+    for(;(yy=y0+i*step)<=b;i++){c.moveTo(x0,yy);c.lineTo(x1,yy)}
     c.stroke();
   }
+  function vlines(x0,step,x1,col,lw,y0,y1){
+    var a=Math.max(x0,vx0),b=Math.min(x1,vx1);if(b<a)return;
+    var i=Math.max(0,Math.ceil((a-x0)/step)),xx;
+    c.strokeStyle=col;c.lineWidth=Math.max(lw,ml);c.beginPath();
+    for(;(xx=x0+i*step)<=b;i++){c.moveTo(xx,y0==null?0:y0);c.lineTo(xx,y1==null?H:y1)}
+    c.stroke();
+  }
+  function hline(y,col,lw,x0,x1){hlines(y,1e9,y,col,lw,x0,x1)}
+  function vline(x,col,lw,y0,y1){vlines(x,1e9,x,col,lw,y0,y1)}
+  function hole(x,y,r){
+    if(x+r<vx0||x-r>vx1||y+r<vy0||y-r>vy1)return;
+    c.beginPath();c.arc(x,y,r,0,6.2832);c.fillStyle='#d6d3c8';c.fill();c.strokeStyle='#b4b0a0';c.lineWidth=Math.max(1.4,ml);c.stroke();
+  }
+  var BL='#7fa6d6',RD='#d9534f';
+  if(type==='lined'){hlines(20*MM,8*MM*sf,H-10*MM,'#9db8dd',1.5);vline(25*MM,'#e08b8b',2)}
+  else if(type==='folio'){
+    hlines(30*MM,8*MM*sf,H-12*MM,BL,1.4);
+    vline(22*MM,RD,1.5);vline(23.6*MM,RD,1.5);
+    hline(23*MM,RD,1.5);hline(24.6*MM,RD,1.5);
+  }else if(type==='sidu'){
+    hlines(18*MM,7*MM*sf,H-8*MM,'#6a9bd8',1.4);
+    vline(18*MM,RD,2.4);vline(W-8*MM,'#e29a97',1.2);
+  }else if(type==='binder'){
+    hlines(22*MM,7.5*MM*sf,H-10*MM,BL,1.4);vline(30*MM,RD,1.8);
+    for(var y=14*MM;y<H-8*MM;y+=10*MM*sf)hole(10*MM,y,2.4*MM);
+  }else if(type==='binder3'){
+    hlines(22*MM,8*MM*sf,H-10*MM,BL,1.4);vline(32*MM,RD,1.8);
+    [H/2-80*MM,H/2,H/2+80*MM].forEach(function(y){hole(11*MM,y,3.5*MM)});
+  }else if(type==='grid'){
+    var g=5*MM*sf;
+    vlines(0,g,W,'#c3d3ea',1);hlines(0,g,H,'#c3d3ea',1);
+    vlines(0,5*g,W,'#9fb7da',1.5);hlines(0,5*g,H,'#9fb7da',1.5);
+  }else if(type==='dots'){
+    var sp=5*MM*sf,r=Math.max(1.5,ml*.6),sq=r*kk<2.2,xs=Math.max(sp,Math.ceil(vx0/sp)*sp);
+    c.fillStyle='#8f9db5';c.beginPath();
+    for(var yy=Math.max(sp,Math.ceil(vy0/sp)*sp);yy<H&&yy<=vy1;yy+=sp)
+      for(var xx=xs;xx<W&&xx<=vx1;xx+=sp){if(sq)c.rect(xx-r,yy-r,2*r,2*r);else{c.moveTo(xx+r,yy);c.arc(xx,yy,r,0,6.2832)}}
+    c.fill();
+  }else if(type==='cornell'){
+    var hy=30*MM,cx=62*MM,sy=H-48*MM,CR2='#c95f5f';
+    hlines(hy+8*MM*sf,8*MM*sf,sy-4*MM,'#cfdbee',1.2,cx,W);
+    hline(hy,CR2,2);hline(sy,CR2,2);vline(cx,CR2,2,hy,sy);
+  }
+}
+var PAPERS=[['plain','Polos'],['lined','Bergaris'],['folio','Folio'],['sidu','Sidu'],['binder','Binder ring'],['binder3','Binder 3 lubang'],['grid','Kotak-kotak'],['dots','Titik'],['cornell','Cornell']];
+function buildPapers(){
+  var box=$('papers');
+  PAPERS.forEach(function(p){
+    var b=document.createElement('button');b.className='pp';b.dataset.paper=p[0];b.setAttribute('aria-label','Kertas '+p[1]);
+    var cn=document.createElement('canvas'),k=104/1240;cn.width=104;cn.height=Math.round(1754*k);
+    var c=cn.getContext('2d');c.setTransform(k,0,0,k,0,0);paperFlat(c,p[0],1240,1754,null,1.1/k);
+    b.appendChild(cn);var t=document.createElement('span');t.textContent=p[1];b.appendChild(t);box.appendChild(b);
+  });
 }
 
 /* cache bitmap per halaman (dipakai saat menggeser/mencubit dan pada zoom rendah) */
@@ -500,8 +647,10 @@ function group(sel,attr,fn){
     document.querySelectorAll(sel).forEach(function(x){x.classList.remove('on')});b.classList.add('on');fn(b.dataset[attr])}})
 }
 function reflow(){pages.forEach(dropCache);gen++;SLsig='';job=null;clearTimeout(jobT);layout()}
+buildPapers();
 group('[data-paper]','paper',function(v){paper=v;gen++;SLsig='';render();changed()});
-group('[data-ori]','ori',function(v){if(v==='l'){PW=1754;PH=1240}else{PW=1240;PH=1754}reflow();changed()});
+group('[data-ori]','ori',function(v){ori=v;applyDims();reflow();changed()});
+group('[data-psize]','psize',function(v){psize=v;applyDims();reflow();changed();toast('Ukuran kertas: '+v.toUpperCase())});
 $('zin').onclick=function(){zoomCenter(zoom*1.25)};
 $('zout').onclick=function(){zoomCenter(zoom/1.25)};
 $('zreset').onclick=function(){zoomCenter(1)};
@@ -629,7 +778,7 @@ var EXPORT_SCALE=2;
 function stamp(){var d=new Date(),z=function(n){return(n<10?'0':'')+n};return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())}
 function renderPage(i){
   var o=document.createElement('canvas');o.width=Math.round(PW*EXPORT_SCALE);o.height=Math.round(PH*EXPORT_SCALE);
-  var c=o.getContext('2d');c.setTransform(EXPORT_SCALE,0,0,EXPORT_SCALE,0,0);paperFlat(c);
+  var c=o.getContext('2d');c.setTransform(EXPORT_SCALE,0,0,EXPORT_SCALE,0,0);paperFlat(c,paper,PW,PH,null,0);
   var st=pages[i].strokes;for(var j=0;j<st.length;j++)paintStroke(c,st[j],EXPORT_SCALE,0,0,o.width,o.height);
   return o;
 }
@@ -677,7 +826,7 @@ $('pdf').onclick=async function(){
     }
     var enc=new TextEncoder(),parts=[],offs=[],len=0;
     function add(x){var u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length}
-    var land=PW>PH,pw=land?842:595,ph=land?595:842,kids=[];
+    var land=ori==='l',SZ=PSZ[psize]||PSZ.a4,pw=land?SZ[3]:SZ[2],ph=land?SZ[2]:SZ[3],kids=[];
     for(var i=0;i<n;i++)kids.push((3+3*i)+' 0 R');
     add('%PDF-1.4\n');
     offs[1]=len;add('1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
@@ -731,7 +880,7 @@ function flush(){
   if(!dirty||!doc)return Promise.resolve();
   dirty=false;
   doc.pages=pages.map(function(p){return{strokes:p.strokes}});delete doc.strokes;
-  doc.hist=hist;doc.paper=paper;doc.ori=PW>PH?'l':'p';doc.updated=Date.now();
+  doc.hist=hist;doc.paper=paper;doc.ori=ori;doc.psize=psize;doc.updated=Date.now();
   try{return putDoc(doc).catch(saveFail)}catch(e){saveFail();return Promise.resolve()}
 }
 function changed(){dirty=true;sync();clearTimeout(saveT);saveT=setTimeout(flush,500)}
@@ -765,8 +914,8 @@ function load(d){
   gest=null;redo=[];cur=null;penId=null;pan=null;pinch=null;touches.clear();multi=false;stopFling();dirty=false;
   zoom=1;sx=0;sy=0;gen++;SLsig='';job=null;clearTimeout(jobT);
   paper=d.paper||'plain';
-  if(d.ori==='l'){PW=1754;PH=1240}else{PW=1240;PH=1754}
-  mark('paper',paper);mark('ori',d.ori||'p');
+  ori=d.ori==='l'?'l':'p';psize=PSZ[d.psize]?d.psize:'a4';applyDims();
+  mark('paper',paper);mark('ori',ori);mark('psize',psize);
   lsSet(LASTKEY,d.id);showName();layout();sync();
 }
 async function newDoc(){
@@ -774,7 +923,7 @@ async function newDoc(){
   var names=(await allDocs()).map(function(d){return d.name}),n=1;
   while(names.indexOf('Catatan '+n)>=0)n++;
   var now=Date.now();
-  load({id:now.toString(36)+Math.random().toString(36).slice(2,7),name:'Catatan '+n,paper:paper,ori:PW>PH?'l':'p',pages:[{strokes:[]}],created:now,updated:now});
+  load({id:now.toString(36)+Math.random().toString(36).slice(2,7),name:'Catatan '+n,paper:paper,ori:ori,psize:psize,pages:[{strokes:[]}],created:now,updated:now});
   dirty=true;await flush();
 }
 
@@ -820,6 +969,10 @@ $('pclose').onclick=function(){panel.hidden=true};
 $('new').onclick=async function(){await newDoc();toast('File baru: '+doc.name)};
 $('pnew').onclick=async function(){await newDoc();panel.hidden=true;toast('File baru: '+doc.name)};
 panel.onclick=function(e){if(e.target===panel)panel.hidden=true};
+var aboutp=$('aboutp');
+$('about').onclick=function(){aboutp.hidden=false};
+$('aclose').onclick=function(){aboutp.hidden=true};
+aboutp.onclick=function(e){if(e.target===aboutp)aboutp.hidden=true};
 
 /* ===== Menu: tersembunyi secara default, hilang otomatis saat mulai menulis ===== */
 function setBar(hide){document.body.classList.toggle('nobar',hide)}
