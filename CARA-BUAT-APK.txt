@@ -51,3 +51,9 @@ VERSI 2.4
 VERSI 2.5
 - Kartu menu bisa dilipat dengan tombol panah (Kertas tertutup secara default, ada ringkasan satu baris). Pilihan diingat.
 - Kunci layar: tombol gembok di pojok kanan atas dan di menu. Saat terkunci, geser/zoom dengan jari dimatikan; stylus tetap bisa menulis.
+
+VERSI 2.6
+- Tombol Jari (pojok kanan atas): ketuk untuk hidup/mati. Jari mati = jari diabaikan sepenuhnya tanpa pesan; hanya stylus.
+- Mode jari di menu: Mati, Geser & zoom, Menulis (satu jari menulis, dua jari geser/zoom).
+- Pesan 'Hanya stylus yang bisa menulis' dan 'Layar terkunci' dihapus. Saklar Pemberitahuan singkat Hidup/Mati.
+- Menggantikan tombol gembok.

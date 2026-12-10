@@ -75,8 +75,9 @@ body:not(.nobar) #bar{transform:none;visibility:visible;transition:transform .22
 body.nobar #fab{display:flex}
 #fab button{border-radius:22px;box-shadow:0 3px 12px rgba(0,0,0,.32);opacity:.92}
 #showbar{padding:8px 14px 8px 11px}
-#lockbtn{width:44px;padding:0}
-#lockbtn.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);opacity:1}
+#fingbtn{padding:8px 14px 8px 11px}
+#fingbtn.off,.tb #fingmenu.off{background:var(--acc);color:var(--onacc);border-color:var(--acc);opacity:1}
+.fhelp{margin:10px 2px 0;font-size:12.5px;color:var(--mut);line-height:1.4}
 .chead{width:100%;min-height:34px;padding:0;border:0;background:transparent;border-radius:8px;justify-content:flex-start;gap:8px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700}
 .chead:active{transform:none}
 .chead .ct{flex:none}
@@ -132,7 +133,7 @@ body.nobar #fab{display:flex}
     <span class="sp"></span>
     <button id="files" aria-label="Daftar file"><span class="ic" data-ic="folder"></span><span class="lb">File</span></button>
     <button id="new" aria-label="File baru"><span class="ic" data-ic="plus"></span><span class="lb">Baru</span></button>
-    <button id="lockmenu" aria-label="Kunci layar" aria-pressed="false"><span class="ic" data-ic="unlock"></span><span class="lb">Kunci</span></button>
+    <button id="fingmenu" aria-label="Jari"><span class="ic" data-ic="move"></span><span class="lb">Jari</span></button>
     <button id="about" aria-label="About me"><span class="ic" data-ic="info"></span><span class="lb">About me</span></button>
     <button id="hidebar" class="primary" aria-label="Tutup menu"><span class="ic" data-ic="close"></span><span class="lb">Tutup</span></button>
   </div>
@@ -211,6 +212,24 @@ body.nobar #fab{display:flex}
       </div>
     </section>
 
+    <section class="card" data-card="touch">
+      <button class="chead" aria-expanded="true"><span class="ct">Jari &amp; pemberitahuan</span><span class="sm" id="sum-touch"></span><span class="ic chev" data-ic="chev"></span></button>
+      <div class="cbody">
+      <div class="seg">
+        <button data-finger="off">Mati</button>
+        <button data-finger="move" class="on">Geser &amp; zoom</button>
+        <button data-finger="draw">Menulis</button>
+      </div>
+      <p class="fhelp" id="fhelp"></p>
+      <div class="sub">Pemberitahuan singkat</div>
+      <div class="seg">
+        <button data-notif="1" class="on">Hidup</button>
+        <button data-notif="0">Mati</button>
+      </div>
+      <p class="fhelp">Jika dimatikan, pesan kecil (misalnya &ldquo;tersimpan&rdquo; atau persen zoom) tidak muncul. Pesan kegagalan tetap ditampilkan.</p>
+      </div>
+    </section>
+
     <section class="card" data-card="save">
       <button class="chead" aria-expanded="true"><span class="ct">Simpan</span><span class="ic chev" data-ic="chev"></span></button>
       <div class="cbody">
@@ -228,9 +247,9 @@ body.nobar #fab{display:flex}
 <div id="toast"></div>
 <div id="zind"></div>
 <div id="nav"><button id="pprev" aria-label="Halaman sebelumnya">&lsaquo;</button><span id="pgl">1 / 1</span><button id="pnext" aria-label="Halaman berikutnya">&rsaquo;</button></div>
-<div id="fab"><button id="lockbtn" aria-label="Kunci layar" aria-pressed="false"><span class="ic" data-ic="unlock"></span></button><button id="showbar" aria-label="Buka menu"><span class="ic" data-ic="menu"></span>Menu</button></div>
+<div id="fab"><button id="fingbtn" aria-label="Jari"><span class="ic" data-ic="move"></span><span class="fl">Jari</span></button><button id="showbar" aria-label="Buka menu"><span class="ic" data-ic="menu"></span>Menu</button></div>
 <div id="aboutp" hidden><div id="abox">
-  <div id="abody"><span class="logo ic" data-ic="pen"></span><h2>About me</h2><p class="by">Karya NOOR IRFAN</p><small>Catatan Stylus &middot; versi 2.5</small></div>
+  <div id="abody"><span class="logo ic" data-ic="pen"></span><h2>About me</h2><p class="by">Karya NOOR IRFAN</p><small>Catatan Stylus &middot; versi 2.6</small></div>
   <div class="foot"><button id="aclose" class="primary">Tutup</button></div>
 </div></div>
 <div id="panel" hidden><div id="box">
@@ -260,7 +279,9 @@ image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r
 pdf:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14h5M10 17h5"/>',
 lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor"/>',
 unlock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.6-1.7"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor"/>',
-chev:'<path d="M6 9l6 6 6-6"/>'};
+chev:'<path d="M6 9l6 6 6-6"/>',
+move:'<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
+ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'};
 function svgOf(n){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>'}
 document.querySelectorAll('[data-ic]').forEach(function(e){e.insertAdjacentHTML('afterbegin',svgOf(e.dataset.ic))});
 var wrap=$('wrap'),cv=$('cv'),ctx=cv.getContext('2d');
@@ -277,14 +298,14 @@ var paper='plain',tool='ball',lastPen='ball',color='#111111',size=3;
 var pages=[],hist=[],redo=[],gest=null,cur=null,penId=null,erMode=false,lastPenT=0;
 var zoom=1,sx=0,sy=0,vw=0,vh=0,vx=0,vy=0,dpr=1,CR=1,gen=0,SLsig='',job=null,jobT=0,slTimer=0,raf=0,useTick=0;
 var touches=new Map(),pinch=null,pan=null,multi=false,samples=[],flinging=false,flingRaf=0;
-var curPage=0,navT=0,lastLbl='',locked=false,cardState={paper:true};
+var curPage=0,navT=0,lastLbl='',finger='move',lastOn='move',notif=true,fingerStroke=false,fingerInfo=null,cardState={paper:true};
 var PRESETS=['#111111','#555555','#9e9e9e','#6d4c41','#c62828','#e91e63','#ef6c00','#f5d90a','#8bc34a','#2e7d32','#00acc1','#1f4fd8','#283593','#7b1fa2'],recents=[],PREFKEY='catatan-stylus-pen',szr=null;
 var PENS={ball:{w:1,pr:.35,a:1},pencil:{w:1.1,pr:.8,a:.6},marker:{w:3,pr:0,a:1},hi:{w:6,pr:0,a:.35},cal:{w:2.2,pr:0,a:1}};
 function isEr(){return tool==='estroke'||tool==='epix'}
 function newPage(){return{strokes:[],cache:null,cok:false,cr:0,used:0}}
 
-function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},2600)}
-function hint(t){var e=$('hint');e.textContent=t||'Hanya stylus yang bisa menulis';e.classList.add('show');clearTimeout(hint.t);hint.t=setTimeout(function(){e.classList.remove('show')},1500)}
+function toast(t){if(!notif&&!/gagal/i.test(t))return;var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},2600)}
+function hint(t){if(!notif)return;var e=$('hint');e.textContent=t||'Hanya stylus yang bisa menulis';e.classList.add('show');clearTimeout(hint.t);hint.t=setTimeout(function(){e.classList.remove('show')},1500)}
 
 /* ===== Tampilan: zoom & geser (ukuran dasar = lebar layar, tidak bisa lebih kecil) ===== */
 function baseW(){return Math.max(200,Math.min(vw-2*PAD,1000))}
@@ -302,7 +323,7 @@ function toPage(cx,cy){
   var s=scl(),ux=(cx-vx-ox())/s,uy=(cy-vy-oy())/s,i=Math.floor((uy+GAP/2)/(PH+GAP));
   i=Math.max(0,Math.min(pages.length-1,i));return[ux,uy-i*(PH+GAP),i];
 }
-function ptFor(e,pi){var s=scl();return[(e.clientX-vx-ox())/s,(e.clientY-vy-oy())/s-pi*(PH+GAP),e.pressure>0?e.pressure:.5]}
+function ptFor(e,pi){var s=scl();return[(e.clientX-vx-ox())/s,(e.clientY-vy-oy())/s-pi*(PH+GAP),fingerStroke?.5:(e.pressure>0?e.pressure:.5)]}
 
 function layout(){
   var r=wrap.getBoundingClientRect();vx=r.left;vy=r.top;vw=wrap.clientWidth;vh=wrap.clientHeight;
@@ -317,7 +338,7 @@ function viewChanged(quiet){
   if(!quiet)navShow();
 }
 function updZoom(){$('zreset').textContent=Math.round(zoom*100)+'%';$('zout').disabled=zoom<=1.001;updSize();updSummaries()}
-function zshow(){var e=$('zind');e.textContent=Math.round(zoom*100)+'%';e.classList.add('show');clearTimeout(zshow.t);zshow.t=setTimeout(function(){e.classList.remove('show')},900)}
+function zshow(){if(!notif)return;var e=$('zind');e.textContent=Math.round(zoom*100)+'%';e.classList.add('show');clearTimeout(zshow.t);zshow.t=setTimeout(function(){e.classList.remove('show')},900)}
 function setView(z,ux,uy,cx,cy){
   zoom=Math.max(1,Math.min(ZMAX,z));var s=scl();
   sx=PAD+ux*s-(cx-vx);sy=PAD+uy*s-(cy-vy);clampView();viewChanged();zshow();
@@ -619,26 +640,18 @@ function fling(vxp,vyp){
   }
   flingRaf=requestAnimationFrame(step);
 }
-wrap.addEventListener('pointerdown',function(e){
-  if(e.pointerType==='pen')lastPenT=Date.now();
-  if(e.pointerType!=='pen'){
-    e.preventDefault();
-    if(e.pointerType==='touch'){
-      if(penId!==null||Date.now()-lastPenT<350)return;   /* telapak tangan diabaikan */
-      if(locked){hint('Layar terkunci');return}
-      stopFling();
-      touches.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t0:Date.now(),moved:false});
-      if(touches.size>=2)multi=true;
-      try{wrap.setPointerCapture(e.pointerId)}catch(_){}
-      startGesture();
-    }else hint();
-    return;
-  }
+function cancelFingerStroke(){
+  if(!fingerStroke)return;
+  fingerStroke=false;fingerInfo=null;penId=null;cur=null;erMode=false;render();
+}
+function startInk(e,isFinger){
   if(!doc||penId!==null)return;
   e.preventDefault();stopFling();touches.clear();pinch=null;pan=null;multi=false;
-  penId=e.pointerId;gest=null;try{wrap.setPointerCapture(e.pointerId)}catch(_){}
+  penId=e.pointerId;gest=null;fingerStroke=!!isFinger;
+  fingerInfo=isFinger?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+  try{wrap.setPointerCapture(e.pointerId)}catch(_){}
   if(!document.body.classList.contains('nobar'))setBar(true);   /* mulai menulis: menu otomatis tersembunyi */
-  var q=toPage(e.clientX,e.clientY),p=[q[0],q[1],e.pressure>0?e.pressure:.5],pi=q[2];
+  var q=toPage(e.clientX,e.clientY),p=[q[0],q[1],isFinger?.5:(e.pressure>0?e.pressure:.5)],pi=q[2];
   var erasing=isEr()||(e.buttons&32)>0,et=isEr()?tool:'epix';
   if(erasing){
     if(et==='epix'){erMode=false;cur={t:'er',c:'#000',w:size*5/scl(),pr:0,a:1,pts:[p],pi:pi};redo=[];render()}
@@ -646,6 +659,29 @@ wrap.addEventListener('pointerdown',function(e){
     return;
   }
   rememberColor();var P=PENS[tool];erMode=false;cur={t:tool,c:color,w:size*P.w,pr:P.pr,a:P.a,pts:[p],pi:pi};redo=[];render();
+}
+wrap.addEventListener('pointerdown',function(e){
+  if(e.pointerType==='pen'){lastPenT=Date.now();if(fingerStroke)cancelFingerStroke()}   /* stylus selalu menang atas jari */
+  if(e.pointerType!=='pen'){
+    e.preventDefault();
+    if(e.pointerType==='touch'){
+      if(finger==='off')return;                                  /* jari mati: diabaikan, tanpa pesan */
+      if(penId!==null&&!fingerStroke)return;                     /* sedang menulis dengan stylus: telapak diabaikan */
+      if(Date.now()-lastPenT<350)return;
+      stopFling();
+      if(finger==='draw'&&penId===null&&!touches.size){startInk(e,true);return}   /* satu jari menulis */
+      if(fingerStroke){                                          /* jari kedua datang: batalkan tulisan, jadi geser/zoom */
+        var f=fingerInfo;cancelFingerStroke();
+        if(f)touches.set(f.id,{x:f.x,y:f.y,x0:f.x,y0:f.y,t0:Date.now(),moved:true});
+      }
+      touches.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t0:Date.now(),moved:false});
+      if(touches.size>=2)multi=true;
+      try{wrap.setPointerCapture(e.pointerId)}catch(_){}
+      startGesture();
+    }else hint();
+    return;
+  }
+  startInk(e,false);
 });
 wrap.addEventListener('pointermove',function(e){
   if(e.pointerType==='pen')lastPenT=Date.now();
@@ -661,8 +697,9 @@ wrap.addEventListener('pointermove',function(e){
     }
     return;
   }
-  if(e.pointerType!=='pen'||e.pointerId!==penId)return;
+  if(e.pointerId!==penId||e.pointerType==='mouse')return;
   e.preventDefault();
+  if(fingerStroke&&fingerInfo){fingerInfo.x=e.clientX;fingerInfo.y=e.clientY}
   var evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(!evs.length)evs=[e];
   for(var i=0;i<evs.length;i++){
     if(erMode){var q=toPage(evs[i].clientX,evs[i].clientY);eraseAt(q[0],q[1],q[2])}
@@ -686,7 +723,6 @@ function commit(st){
 function end(e){
   if(touches.has(e.pointerId)){
     var t=touches.get(e.pointerId);touches.delete(e.pointerId);
-    if(e.type==='pointerup'&&!t.moved&&!multi&&Date.now()-t.t0<500)hint();
     var wasPan=pan&&!multi&&touches.size===0&&t.moved;
     if(wasPan&&samples.length>1){
       var a=samples[0],b=samples[samples.length-1],dt=b[0]-a[0];
@@ -699,14 +735,14 @@ function end(e){
     startGesture();scheduleSL();return;
   }
   if(e.pointerId!==penId)return;
-  penId=null;
+  penId=null;fingerStroke=false;fingerInfo=null;
   if(cur)commit(cur);else{sync();scheduleSL()}
 }
 wrap.addEventListener('pointerup',end);wrap.addEventListener('pointercancel',end);
 wrap.addEventListener('contextmenu',function(e){e.preventDefault()});
 wrap.addEventListener('touchstart',function(e){e.preventDefault()},{passive:false});
 wrap.addEventListener('wheel',function(e){
-  e.preventDefault();if(locked)return;stopFling();
+  e.preventDefault();stopFling();
   var m=e.deltaMode===1?16:e.deltaMode===2?vh:1;
   if(e.ctrlKey)zoomAt(zoom*Math.exp(-e.deltaY*m*.01),e.clientX,e.clientY);
   else{sx+=e.deltaX*m;sy+=e.deltaY*m;clampView();viewChanged()}
@@ -742,14 +778,16 @@ function hexToHsl(hx){
   return[Math.round(h),Math.round(s*100),Math.round(l*100)];
 }
 function selectTool(v){tool=v;if(!isEr())lastPen=v;document.querySelectorAll('[data-tool]').forEach(function(x){x.classList.toggle('on',x.dataset.tool===v)});updSize()}
-function savePrefs(){lsSet(PREFKEY,JSON.stringify({color:color,size:size,recents:recents,locked:locked,cards:cardState}))}
+function savePrefs(){lsSet(PREFKEY,JSON.stringify({color:color,size:size,recents:recents,finger:finger,lastOn:lastOn,notif:notif,cards:cardState}))}
 function loadPrefs(){
   try{
     var o=JSON.parse(lsGet(PREFKEY));if(!o)return;
     if(validHex(o.color))color=o.color;
     if(o.size>=1&&o.size<=30)size=+o.size;
     if(Array.isArray(o.recents))recents=o.recents.filter(validHex).slice(0,8);
-    if(o.locked===true)locked=true;
+    if(o.finger==='off'||o.finger==='move'||o.finger==='draw')finger=o.finger;else if(o.locked===true)finger='off';
+    if(o.lastOn==='move'||o.lastOn==='draw')lastOn=o.lastOn;
+    if(o.notif===false)notif=false;
     if(o.cards&&typeof o.cards==='object'){var cs={};Object.keys(o.cards).forEach(function(k){cs[k]=o.cards[k]===true});cardState=cs}
   }catch(e){}
 }
@@ -803,6 +841,7 @@ function updSummaries(){
   set('sum-color','<i class="dot" style="background:'+color+'"></i>Tebal '+size);
   set('sum-paper',pn+' &middot; '+psize.toUpperCase()+' &middot; '+(ori==='l'?'Datar':'Tegak'));
   set('sum-pages',(lastLbl||'1 / 1')+' &middot; '+Math.round(zoom*100)+'%');
+  set('sum-touch','Jari '+FNAME[finger].toLowerCase()+(notif?'':' &middot; tanpa pesan'));
 }
 function initCards(){
   document.querySelectorAll('.card[data-card]').forEach(function(cd){
@@ -812,16 +851,31 @@ function initCards(){
     hd.onclick=function(){cardState[id]=!cardState[id];apply();savePrefs()};
   });
 }
-function setLock(v,quiet){
-  locked=!!v;
-  [$('lockbtn'),$('lockmenu')].forEach(function(b){b.classList.toggle('on',locked);b.setAttribute('aria-pressed',String(locked));b.querySelector('.ic').innerHTML=svgOf(locked?'lock':'unlock')});
-  $('lockmenu').querySelector('.lb').textContent=locked?'Terkunci':'Kunci';
-  if(locked){touches.clear();pinch=null;pan=null;multi=false;stopFling()}
-  savePrefs();
-  if(!quiet)toast(locked?'Layar dikunci: geser dan zoom dengan jari dimatikan':'Kunci layar dibuka');
+var FNAME={off:'Mati',move:'Geser',draw:'Tulis'},FICON={off:'ban',move:'move',draw:'ball'},
+FHELP={off:'Jari diabaikan sepenuhnya tanpa pesan apa pun. Hanya stylus yang bekerja, jadi layar tidak akan bergeser atau ter-zoom karena tangan.',
+move:'Satu jari menggeser halaman, dua jari mencubit untuk zoom. Stylus dipakai untuk menulis.',
+draw:'Satu jari menulis seperti stylus. Dua jari untuk geser dan zoom. Stylus tetap bisa dipakai kapan saja.'};
+function setFinger(m,quiet){
+  if(!FNAME[m])m='move';
+  finger=m;if(m!=='off')lastOn=m;
+  cancelFingerStroke();touches.clear();pinch=null;pan=null;multi=false;stopFling();
+  [$('fingbtn'),$('fingmenu')].forEach(function(b){b.classList.toggle('off',m==='off');b.setAttribute('aria-label','Jari '+FNAME[m].toLowerCase());b.querySelector('.ic').innerHTML=svgOf(FICON[m])});
+  $('fingbtn').querySelector('.fl').textContent='Jari '+FNAME[m].toLowerCase();
+  $('fingmenu').querySelector('.lb').textContent='Jari '+FNAME[m].toLowerCase();
+  document.querySelectorAll('[data-finger]').forEach(function(x){x.classList.toggle('on',x.dataset.finger===m)});
+  $('fhelp').textContent=FHELP[m];updSummaries();
+  if(!quiet)savePrefs();
 }
-$('lockbtn').onclick=function(){setLock(!locked)};
-$('lockmenu').onclick=function(){setLock(!locked)};
+function setNotif(v,quiet){
+  notif=!!v;
+  document.querySelectorAll('[data-notif]').forEach(function(x){x.classList.toggle('on',(x.dataset.notif==='1')===notif)});
+  if(!notif)['toast','hint','zind'].forEach(function(id){$(id).classList.remove('show')});
+  updSummaries();if(!quiet)savePrefs();
+}
+$('fingbtn').onclick=function(){setFinger(finger==='off'?lastOn:'off')};
+$('fingmenu').onclick=function(){setFinger(finger==='off'?lastOn:'off')};
+document.querySelectorAll('[data-finger]').forEach(function(b){b.onclick=function(){setFinger(b.dataset.finger)}});
+document.querySelectorAll('[data-notif]').forEach(function(b){b.onclick=function(){setNotif(b.dataset.notif==='1')}});
 function updSize(){
   if(!szr||!vw)return;
   updSummaries();
@@ -1087,7 +1141,7 @@ $('showbar').onclick=function(){setBar(false)};
 /* ===== Mulai: buka file terakhir ===== */
 async function start(){
   pages=[newPage()];layout();
-  loadPrefs();initCards();setLock(locked,true);renderCols();syncMixer();szr.value=size;updSize();
+  loadPrefs();initCards();setFinger(finger,true);setNotif(notif,true);renderCols();syncMixer();szr.value=size;updSize();
   wrap.style.pointerEvents='none';
   db=await openDB();
   try{
